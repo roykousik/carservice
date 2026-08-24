@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GLOSSWERK — Premium Auto Detailing Studio</title>
+<meta name="description" content="Paint correction, ceramic coating and interior restoration. GLOSSWERK is a premium auto detailing studio for people who notice everything.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%230b0b0c'/><text x='32' y='44' font-family='Arial' font-size='36' font-weight='700' fill='%23e8a33d' text-anchor='middle'>G</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-dark:#0b0b0c;
+  --bg-dark-2:#101012;
+  --paper:#f4f2ee;
+  --ink:#121214;
+  --accent:#e8a33d;
+  --muted-d:#8b8b93;
+  --muted-l:#6c6c72;
+  --line-d:rgba(255,255,255,.09);
+  --line-l:rgba(18,18,20,.12);
+  --font-display:'Space Grotesk',sans-serif;
+  --font-body:'Inter',sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-body);
+  background:var(--bg-dark);
+  color:#fff;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:var(--accent);color:#111}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;background:none;border:none;color:inherit;cursor:pointer}
+section{scroll-margin-top:90px}
+
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:1400;
+  pointer-events:none;
+  opacity:.045;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.container{width:min(1240px,92vw);margin-inline:auto}
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:1rem;
+  font-size:.72rem;
+  font-weight:600;
+  letter-spacing:.38em;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+.kicker::before{content:"";width:34px;height:1px;background:var(--accent)}
+.h2{
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:clamp(2.3rem,5vw,4rem);
+  letter-spacing:-.02em;
+  line-height:1.05;
+  margin-top:1.4rem;
+}
+.section-head{max-width:760px}
+.section-head p{margin-top:1.4rem;font-size:1.02rem;color:var(--muted-l);max-width:56ch}
+.dark .section-head p{color:var(--muted-d)}
+
+[data-reveal]{opacity:0;transform:translateY(38px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+[data-reveal].in{opacity:1;transform:none}
+
+.btn{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  gap:.9rem;
+  padding:1.05rem 1.7rem;
+  border:1px solid rgba(255,255,255,.35);
+  font-family:var(--font-display);
+  font-size:.78rem;
+  font-weight:600;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  overflow:hidden;
+  transition:border-color .3s;
+}
+.btn>*{position:relative;z-index:1;transition:color .35s .05s}
+.btn .arr{transition:transform .45s var(--ease),color .35s .05s}
+.btn::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:#fff;
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .5s var(--ease);
+}
+.btn:hover::before{transform:scaleX(1)}
+.btn:hover>*{color:#111}
+.btn:hover .arr{transform:translateX(6px)}
+.btn-solid{background:var(--accent);border-color:var(--accent);color:#111}
+.btn-solid>*{color:#111}
+.btn-solid::before{background:#fff}
+.btn-solid:hover{border-color:#fff}
+.btn-ghost-dark{border-color:rgba(18,18,20,.35);color:#fff}
+.section-light .btn-ghost-dark{border-color:rgba(18,18,20,.35);color:var(--ink)}
+
+.progress{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:2px;
+  background:var(--accent);
+  transform-origin:left;
+  transform:scaleX(0);
+  z-index:1600;
+}
+
+nav{
+  position:fixed;
+  top:0;left:0;right:0;
+  z-index:1500;
+  transition:transform .45s var(--ease),background .35s,border-color .35s;
+  border-bottom:1px solid transparent;
+}
+nav.scrolled{background:rgba(11,11,12,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line-d)}
+nav.hidden{transform:translateY(-100%)}
+.nav-inner{
+  width:min(1240px,92vw);
+  margin-inline:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  height:76px;
+}
+.logo{display:flex;align-items:center;gap:.65rem;font-family:var(--font-display);font-weight:700;font-size:1.15rem;letter-spacing:.06em}
+.logo-mark{width:30px;height:30px;border:1.5px solid var(--accent);display:grid;place-items:center;color:var(--accent);font-size:.85rem;font-weight:700}
+.nav-links{display:flex;gap:2.4rem;list-style:none}
+.nav-links a{font-size:.8rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#cfced2;position:relative;padding:.3rem 0;transition:color .3s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.nav-links a:hover{color:#fff}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav-cta{display:inline-flex;padding:.7rem 1.25rem;border:1px solid rgba(255,255,255,.3);font-family:var(--font-display);font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;transition:background .3s,color .3s,border-color .3s}
+.nav-cta:hover{background:var(--accent);border-color:var(--accent);color:#111}
+.burger{display:none;flex-direction:column;justify-content:center;gap:6px;width:40px;height:40px;z-index:1700}
+.burger span{display:block;height:2px;width:26px;background:#fff;margin-inline:auto;transition:transform .4s var(--ease),opacity .3s}
+.burger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+
+.mobile-menu{
+  position:fixed;inset:0;
+  background:var(--bg-dark);
+  z-index:1450;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:0 8vw;
+  clip-path:inset(0 0 100% 0);
+  transition:clip-path .6s var(--ease);
+}
+.mobile-menu.open{clip-path:inset(0 0 0 0)}
+.mobile-menu a{
+  font-family:var(--font-display);
+  font-size:clamp(2rem,9vw,3.2rem);
+  font-weight:600;
+  letter-spacing:-.01em;
+  padding:1rem 0;
+  border-bottom:1px solid var(--line-d);
+  display:flex;justify-content:space-between;align-items:center;
+  opacity:0;transform:translateY(24px);
+  transition:opacity .5s var(--ease),transform .5s var(--ease),color .3s;
+}
+.mobile-menu.open a{opacity:1;transform:none}
+.mobile-menu a small{font-size:.75rem;letter-spacing:.3em;color:var(--accent)}
+.mobile-menu a:hover{color:var(--accent)}
+.menu-foot{margin-top:3rem;display:flex;gap:2rem;font-size:.85rem;color:var(--muted-d)}
+
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:-2}
+.hero-bg img{width:100%;height:100%;object-fit:cover;animation:kenburns 16s var(--ease) both}
+@keyframes kenburns{from{transform:scale(1.15)}to{transform:scale(1)}}
+.hero::after{
+  content:"";
+  position:absolute;inset:0;z-index:-1;
+  background:
+    linear-gradient(to bottom,rgba(11,11,12,.55) 0%,rgba(11,11,12,.25) 45%,rgba(11,11,12,.92) 100%);
+}
+.hero-content{padding-bottom:4.5rem;width:min(1240px,92vw);margin-inline:auto}
+.hero-kicker{animation:fadeUp 1s var(--ease) .55s both}
+.hero h1{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:clamp(3rem,9.2vw,8.2rem);
+  line-height:.98;
+  letter-spacing:-.03em;
+  text-transform:uppercase;
+  margin:1.6rem 0 2rem;
+}
+.hl{display:block;overflow:hidden}
+.hl span{display:block;transform:translateY(112%);animation:rise 1.1s var(--ease) forwards}
+@keyframes rise{to{transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hl em{font-style:normal;color:var(--accent)}
+.hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:3rem;flex-wrap:wrap;animation:fadeUp 1s var(--ease) 1.15s both}
+.hero-sub{max-width:44ch;color:#c9c8cd;font-size:1.02rem}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.hero-stats{
+  display:flex;gap:3.5rem;flex-wrap:wrap;
+  margin-top:4rem;padding-top:1.8rem;
+  border-top:1px solid var(--line-d);
+  animation:fadeUp 1s var(--ease) 1.35s both;
+}
+.hero-stat b{display:block;font-family:var(--font-display);font-size:1.5rem;font-weight:600;letter-spacing:-.01em}
+.hero-stat b i{font-style:normal;color:var(--accent)}
+.hero-stat span{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted-d)}
+.scroll-hint{
+  position:absolute;right:calc((100vw - min(1240px,92vw))/2);bottom:4.5rem;
+  display:flex;flex-direction:column;align-items:center;gap:.9rem;
+  animation:fadeUp 1s var(--ease) 1.6s both;
+}
+.scroll-hint span{writing-mode:vertical-rl;font-size:.68rem;letter-spacing:.34em;text-transform:uppercase;color:var(--muted-d)}
+.scroll-line{width:1px;height:64px;background:rgba(255,255,255,.18);position:relative;overflow:hidden}
+.scroll-line::after{content:"";position:absolute;top:-100%;left:0;width:100%;height:100%;background:var(--accent);animation:drip 2.2s var(--ease) infinite}
+@keyframes drip{0%{top:-100%}60%,100%{top:100%}}
+
+.marquee{background:var(--accent);color:#131313;overflow:hidden;padding:1.05rem 0;user-select:none}
+.marquee-track{display:flex;width:max-content;animation:scrollx 30s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-part{display:flex;align-items:center;white-space:nowrap;font-family:var(--font-display);font-weight:600;font-size:.95rem;letter-spacing:.28em;text-transform:uppercase}
+.marquee-part span{padding:0 1.6rem}
+.marquee-part i{font-style:normal;font-size:.8rem}
+@keyframes scrollx{to{transform:translateX(-50%)}}
+
+.studio{background:var(--paper);color:var(--ink);padding:9rem 0 10rem}
+.studio-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:5rem;align-items:center}
+.studio-copy .h2{color:var(--ink)}
+.studio-copy .h2 em{font-style:normal;box-shadow:inset 0 -0.32em 0 rgba(232,163,61,.45)}
+.studio-copy>p{margin-top:1.8rem;color:var(--muted-l);max-width:52ch}
+.trust-list{list-style:none;margin-top:2.4rem;display:grid;gap:1rem}
+.trust-list li{display:flex;align-items:center;gap:.9rem;font-size:.95rem;font-weight:500}
+.trust-list svg{flex-shrink:0;width:20px;height:20px;color:var(--accent)}
+.studio-media{position:relative}
+.studio-img-main{aspect-ratio:4/5;object-fit:cover;width:100%}
+.studio-img-sub{
+  position:absolute;
+  left:-14%;
+  bottom:-9%;
+  width:52%;
+  aspect-ratio:1;
+  object-fit:cover;
+  border:8px solid var(--paper);
+  box-shadow:0 30px 60px rgba(18,18,20,.22);
+}
+.badge-spin{
+  position:absolute;
+  top:-46px;right:-20px;
+  width:128px;height:128px;
+  animation:spin 14s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge-spin text{fill:var(--ink);font-family:var(--font-display);font-size:11.5px;letter-spacing:.32em;text-transform:uppercase;font-weight:600}
+.badge-dot{fill:var(--accent)}
+
+.services{background:var(--paper);color:var(--ink);padding:0 0 9rem}
+.svc-list{margin-top:4rem;border-bottom:1px solid var(--line-l)}
+.svc{
+  display:grid;
+  grid-template-columns:90px 1.1fr 1fr auto;
+  align-items:center;
+  gap:2rem;
+  padding:2.3rem 0;
+  border-top:1px solid var(--line-l);
+  transition:background .3s,padding .3s;
+  cursor:pointer;
+}
+.svc:hover{padding-left:1.2rem;padding-right:.6rem;background:linear-gradient(90deg,transparent,rgba(232,163,61,.07),transparent)}
+.svc-num{font-family:var(--font-display);font-size:.85rem;font-weight:600;color:var(--muted-l);letter-spacing:.1em}
+.svc-name{font-family:var(--font-display);font-size:clamp(1.35rem,2.6vw,2.1rem);font-weight:600;letter-spacing:-.015em;transition:transform .4s var(--ease)}
+.svc:hover .svc-name{transform:translateX(10px);color:#000}
+.svc-desc{font-size:.92rem;color:var(--muted-l);max-width:42ch}
+.svc-arrow{
+  width:52px;height:52px;
+  border:1px solid var(--line-l);
+  border-radius:50%;
+  display:grid;place-items:center;
+  transition:background .35s,border-color .35s,transform .45s var(--ease);
+}
+.svc-arrow svg{width:18px;height:18px;stroke:currentColor;transition:transform .45s var(--ease)}
+.svc:hover .svc-arrow{background:var(--ink);border-color:var(--ink);color:#fff;transform:rotate(45deg)}
+.float-img{
+  position:fixed;
+  top:0;left:0;
+  width:320px;
+  aspect-ratio:4/3;
+  object-fit:cover;
+  pointer-events:none;
+  z-index:1200;
+  opacity:0;
+  transform:translate(-50%,-50%) scale(.85) rotate(var(--r,0deg));
+  transition:opacity .35s var(--ease),scale .35s;
+  box-shadow:0 40px 80px rgba(0,0,0,.35);
+  will-change:transform;
+}
+.float-img.on{opacity:1}
+
+.transform{position:relative;background:var(--bg-dark);padding:9rem 0;color:#fff;overflow:hidden}
+.ba-wrap{
+  position:relative;
+  margin-top:4rem;
+  aspect-ratio:16/9;
+  overflow:hidden;
+  user-select:none;
+  touch-action:none;
+  box-shadow:0 50px 100px rgba(0,0,0,.5);
+}
+.ba-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba-before{filter:saturate(.12) contrast(.82) brightness(.78);z-index:1;will-change:clip-path}
+.ba-handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;z-index:3;box-shadow:0 0 24px rgba(0,0,0,.6)}
+.ba-knob{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:58px;height:58px;
+  border-radius:50%;
+  background:#fff;color:#111;
+  display:grid;place-items:center;
+  box-shadow:0 10px 30px rgba(0,0,0,.45);
+}
+.ba-knob svg{width:22px;height:22px}
+.ba-tag{
+  position:absolute;top:1.4rem;z-index:2;
+  font-family:var(--font-display);
+  font-size:.7rem;font-weight:600;
+  letter-spacing:.28em;text-transform:uppercase;
+  padding:.55rem .95rem;
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+.ba-tag.before{left:1.4rem;background:rgba(11,11,12,.55);color:#e6e5ea;border:1px solid rgba(255,255,255,.18)}
+.ba-tag.after{right:1.4rem;background:var(--accent);color:#111}
+.ba-range{
+  position:absolute;inset:0;z-index:4;
+  width:100%;height:100%;
+  opacity:0;
+  cursor:ew-resize;
+  -webkit-appearance:none;appearance:none;
+  margin:0;background:transparent;
+}
+.ba-range::-webkit-slider-thumb{-webkit-appearance:none;width:70px;height:400px}
+.ba-range::-moz-range-thumb{width:70px;height:400px;border:none;background:transparent}
+.ba-caption{margin-top:1.6rem;display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;color:var(--muted-d);font-size:.88rem}
+.ba-caption b{color:#fff;font-weight:600}
+
+.process{background:var(--paper);color:var(--ink);padding:9rem 0 10rem}
+.steps{margin-top:4.5rem;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line-l)}
+.step{padding:2.6rem 2.2rem 0 0;position:relative}
+.step::before{content:"";position:absolute;top:-1px;left:0;width:44px;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.step.in::before,.step:hover::before{transform:scaleX(1)}
+.step-num{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:4.4rem;
+  line-height:1;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(18,18,20,.28);
+  transition:color .4s,-webkit-text-stroke-color .4s;
+}
+.step:hover .step-num{color:var(--ink);-webkit-text-stroke-color:var(--ink)}
+.step h3{font-family:var(--font-display);font-size:1.15rem;font-weight:600;letter-spacing:.02em;text-transform:uppercase;margin:1.6rem 0 .8rem}
+.step p{font-size:.92rem;color:var(--muted-l)}
+
+.stats{background:var(--bg-dark);padding:5.5rem 0;border-block:1px solid var(--line-d)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5rem}
+.stat{text-align:left;border-left:1px solid var(--line-d);padding-left:1.8rem}
+.stat b{display:block;font-family:var(--font-display);font-weight:700;font-size:clamp(2.6rem,4.6vw,4.2rem);line-height:1;letter-spacing:-.02em}
+.stat b i{font-style:normal;color:var(--accent)}
+.stat span{display:block;margin-top:.7rem;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted-d)}
+
+.voices{background:var(--paper);color:var(--ink);padding:9rem 0}
+.voice-box{margin-top:3.5rem;min-height:270px;display:flex;flex-direction:column;justify-content:center}
+.quote-mark{font-family:var(--font-display);font-size:5.5rem;line-height:.6;color:var(--accent)}
+blockquote{
+  font-family:var(--font-display);
+  font-size:clamp(1.4rem,3.2vw,2.3rem);
+  font-weight:500;
+  letter-spacing:-.015em;
+  line-height:1.28;
+  max-width:26ch... 
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="logo"><span class="logo-mark">G</span>GLOSSWERK<span style="color:var(--accent)">.</span></a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:1rem">
+      <a href="#contact" class="nav-cta">Book Now</a>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services">Services <small>01</small></a>
+  <a href="#work">Work <small>02</small></a>
+  <a href="#process">Process <small>03</small></a>
+  <a href="#pricing">Pricing <small>04</small></a>
+  <a href="#contact">Contact <small>05</small></a>
+  <div class="menu-foot"><span>+1 (555) 010-2288</span><span>hello@glosswerk.co</span></div>
+</div>
+
+<header class="hero" id="top">
+  <div class="hero-bg"><img id="heroBg" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=2400&auto=format&fit=crop" alt="Dark sports car in a moody studio"></div>
+  <div class="hero-content">
+    <p class="kicker hero-kicker">Premium Auto Detailing Studio</p>
+    <h1 aria-label="Your car, better than new.">
+      <span class="hl"><span style="--d:.65s">Your car,</span></span>
+      <span class="hl"><span style="--d:.8s">better than <em>new.</em></span></span>
+    </h1>
+    <div class="hero-row">
+      <p class="hero-sub">Paint correction, ceramic coating and interior restoration — performed by hand, under lab light, for people who notice everything.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-solid"><span>Book a Slot</span><svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#work" class="btn"><span>See the Work</span><svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><b>2,500<i>+</i></b><span>Cars Perfected</span></div>
+      <div class="hero-stat"><b>5-Year</b><span>Coating Warranty</span></div>
+      <div class="hero-stat"><b>98<i>%</i></b><span>Return Clients</span></div>
+      <div class="hero-stat"><b>48h</b><span>Avg. Turnaround</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>Scroll</span><div class="scroll-line"></div></div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack">
+    <div class="marquee-part">
+      <span>Paint Correction</span><i>✦</i>
+      <span>Ceramic Coating</span><i>✦</i>
+      <span>Interior Restoration</span><i>✦</i>
+      <span>Wheel &amp; Caliper Detail</span><i>✦</i>
+      <span>Glass &amp; Trim</span><i>✦</i>
+      <span>Paint Protection Film</span><i>✦</i>
+    </div>
+  </div>
+</div>
+
+<section class="studio section-light" id="studio">
+  <div class="container studio-grid">
+    <div class="studio-copy">
+      <p class="kicker" data-reveal>The Studio</p>
+      <h2 class="h2" data-reveal style="--d:.08s">We treat every daily driver like a <em>collector's piece.</em></h2>
+      <p data-reveal style="--d:.16s">No conveyor belts. No rushed tunnels. One car in the bay at a time, corrected by hand and inspected under color-matched lighting until the finish reads flawless from every angle.</p>
+      <ul class="trust-list">
+        <li data-reveal style="--d:.22s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>Insured &amp; certified detailing technicians</li>
+        <li data-reveal style="--d:.3s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>Climate-controlled, dust-free studio bay</li>
+        <li data-reveal style="--d:.38s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>Lifetime workmanship guarantee on coatings</li>
+      </ul>
+      <div style="margin-top:2.8rem" data-reveal style="--d:.44s">
+        <a href="#process" class="btn btn-ghost-dark"><span>How We Work</span><svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+    <div class="studio-media" data-reveal style="--d:.15s">
+      <img class="studio-img-main" src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=1200&auto=format&fit=crop" alt="Glossy red sports car after full paint correction" loading="lazy" decoding="async">
+      <img class="studio-img-sub" src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=900&auto=format&fit=crop" alt="Leather interior detail of a car cabin" loading="lazy" decoding="async">
+      <svg class="badge-spin" viewBox="0 0 128 128">
+        <defs><path id="circlePath" d="M64,64 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+        <circle class="badge-dot" cx="64" cy="64" r="5"/>
+        <text><textPath href="#circlePath">GLOSSWERK · SINCE 2015 · DETAIL OBSESSED ·&#160;</textPath></text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="services section-light" id="services">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker" data-reveal>What We Do</p>
+      <h2 class="h2" data-reveal style="--d:.08s">Services built around<br>the finish line.</h2>
+    </div>
+    <div class="svc-list" id="svcList">
+      <article class="svc" data-img="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?q=80&w=900&auto=format&fit=crop" data-reveal>
+        <span class="svc-num">/01</span>
+        <h3 class="svc-name">Exterior Detail &amp; Care Wash</h3>
+        <p class="svc-desc">Foam pre-soak, pH-neutral hand wash, iron &amp; tar decon, plush towel drying.</p>
+        <span class="svc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      </article>
+      <article class="svc" data-img="https://images.unsplash.com/photo-1615906655593-ad0386982a0f?q=80&w=900&auto=format&fit=crop" data-reveal style="--d:.06s">
+        <span class="svc-num">/02</span>
+        <h3 class="svc-name">Paint Correction</h3>
+        <p class="svc-desc">Single &amp; multi-stage machine polishing that removes swirls, holograms and oxidation.</p>
+        <span class="svc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      </article>
+      <article class="svc" data-img="https://images.unsplash.com/photo-1601924994987-69e26d50dc26?q=80&w=900&auto=format&fit=crop" data-reveal style="--d:.12s">
+        <span class="svc-num">/03</span>
+        <h3 class="svc-name">Ceramic Coating</h3>
+        <p class="svc-desc">9H nano-ceramic protection with up to 5 years of hydrophobic, gloss-locking performance.</p>
+        <span class="svc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      </article>
+      <article class="svc" data-img="https://images.unsplash.com/photo-1600661653561-629509216228?q=80&w=900&auto=format&fit=crop" data-reveal style="--d:.18s">
+        <span class="svc-num">/04</span>
+        <h3 class="svc-name">Interior Restoration</h3>
+        <p class="svc-desc">Steam extraction, leather cleaning &amp; conditioning, ozone treatment, trim revival.</p>
+        <span class="svc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      </article>
+      <article class="svc" data-img="https://images.unsplash.com/photo-1542362567-b07e54358753?q=80&w=900&auto=format&fit=crop" data-reveal style="--d:.24s">
+        <span class="svc-num">/05</span>
+        <h3 class="svc-name">Wheels, Glass &amp; Trim</h3>
+        <p class="svc-desc">Wheel-off deep cleans, ceramic-coated glass, caliper painting and exterior trim dressing.</p>
+        <span class="svc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="transform dark" id="work">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker" data-reveal>The Transformation</p>
+      <h2 class="h2" data-reveal style="--d:.08s">Drag it. That's the job.</h2>
+    </div>
+    <div class="ba-wrap" data-reveal style="--d:.15s" id="baWrap">
+      <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?q=80&w=2000&auto=format&fit=crop" alt="Car after full restoration detail" loading="lazy" decoding="async">
+      <img class="ba-before" id="baBefore" src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?q=80&w=2000&auto=format&fit=crop" alt="Car before detailing, dull and swirled paint" loading="lazy" decoding="async">
+      <span class="ba-tag before">Before</span>
+      <span class="ba-tag after">After</span>
+      <div class="ba-handle" id="baHandle">
+        <div class="ba-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></div>
+      </div>
+      <input class="ba-range" id="baRange" type="range" min="0" max="100" value="50" aria-label="Compare before and after">
+    </div>
+    <div class="ba-caption">
+      <p><b>2019 Mustang GT</b> — Single-stage correction + 9H ceramic coat</p>
+      <p>Real result. Zero filters on the "after".</p>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker" data-reveal>The Process</p>
+      <h2 class="h2" data-reveal style="--d:.08s">Four steps between<br>"used" and "unreal."</h2>
+    </div>
+    <div class="steps">
+      <div class="step" data-reveal>
+        <div class="step-num">01</div>
+        <h3>Book &amp; Consult</h3>
+        <p>Tell us about your car and goals. We inspect the paint under studio light and recommend exactly what it needs.</p>
+      </div>
+      <div class="step" data-reveal style="--d:.1s">
+        <div class="step-num">02</div>
+        <h3>Decontaminate</h3>
+        <p>Iron removers, tar dissolvers and clay treatment pull every embedded contaminant out before a machine ever touches the panel.</p>
+      </div>
+      <div class="step" data-reveal style="--d:.2s">
+        <div class="step-num">03</div>
+        <h3>Correct &amp; Refine</h3>
+        <p>Machine polishing removes swirls and oxidation layer by layer, measured with a paint-depth gauge as we go.</p>
+      </div>
+      <div class="step" data-reveal style="--d:.3s">
+        <div class="step-num">04</div>
+        <h3>Protect &amp; Deliver</h3>
+        <p>Sealant, coating or PPF locks in the finish. Final QC passes under 6,000K inspection lights — then we hand over the keys.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="container stats-grid">
+    <div class="stat" data-reveal><b><span class="count" data-count="2500">0</span><i>+</i></b><span>Vehicles Perfected</span></div>
+    <div class="stat" data-reveal style="--d:.08s"><b><span class="count" data-count="11">0</span></b><span>Years Obsessing</span></div>
+    <div class="stat" data-reveal style="--d:.16s"><b><span class="count" data-count="98">0</span><i>%</i></b><span>Clients Who Return</span></div>
+    <div class="stat" data-reveal style="--d:.24s"><b><span class="count" data-count="350">0</span><i>+</i></b><span>Five-Star Reviews</span></div>
+  </div>
+</section>
+
+<section class="voices">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker" data-reveal>Word of Mouth</p>
+      <h2 class="h2" data-reveal style="--d:.08s">Owners say it better.</h2>
+    </div>
+    <div class="voice-box" data-reveal style="--d:.14s" id="voiceBox">
+      <div class="quote-mark">&ldquo;</div>
+      <blockquote id="voiceQuote">They found swirl marks I didn't even know existed. The paint now looks deeper than the day I picked the car up from the dealership.</blockquote>
+      <div class="voice-author">
+        <div class="avatar" id="voiceAvatar">MT</div>
+        <div><b id="voiceName">Marcus T.</b><span id="voiceCar">Porsche 911 Carrera</span></div>
+      </div>
+      <div class="dots" id="voiceDots"></div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker" data-reveal>Pricing</p>
+      <h2 class="h2" data-reveal style="--d:.08s">Straight quotes.<br>No surprise line items.</h2>
+    </div>
+    <div class="tiers">
+      <div class="tier" data-reveal>
+        <p class="tier-name">Essential</p>
+        <div class="tier-price">$149</div>
+        <p class="tier-for">The monthly reset for well-kept cars.</p>
+        <ul>
+          <li>Foam hand wash &amp; dry</li>
+          <li>Wheel &amp; tire detail</li>
+          <li>Interior vacuum &amp; wipe-down</li>
+          <li>Glass cleaned inside &amp; out</li>
+        </ul>
+        <p class="tier-time">~3 hours · Drop-off</p>
+        <a href="#contact" class="btn btn-ghost-dark tier-btn"><span>Book Essential</span><svg class="arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="tier featured" data-reveal style="--d:.1s">
+        <span class="tier-flag">Most Booked</span>
+        <p class="tier-name">Signature</p>
+        <div class="tier-price">$349</div>
+        <p class="tier-for">Our full-day flagship detail.</p>
+        <ul>
+          <li>Everything in Essential</li>
+          <li>Single-stage paint enhancement</li>
+          <li>Clay bar decontamination</li>
+          <li>6-month sealant protection</li>
+          <li>Engine bay clean &amp; dress</li>
+        </ul>
+        <p class="tier-time">Full day · Drop-off</p>
+        <a href="#contact" class="btn btn-solid tier-btn"><span>Book Signature</span><svg class="arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="tier" data-reveal style="--d:.2s">
+        <p class="tier-name">Showroom</p>
+        <div class="tier-price">$899<span>+</span></div>
+        <p class="tier-for">Concours-level correction &amp; coating.</p>
+        <ul>
+          <li>Multi-stage paint correction</li>
+          <li>9H ceramic coating · 5-year warranty</li>
+          <li>Leather steam &amp; condition</li>
+          <li>Ozone odor elimination</li>
+          <li>Wheel-off detail &amp; coating</li>
+        </ul>
+        <p class="tier-time">2–3 days · Loaner available</p>
+        <a href="#contact" class="btn btn-ghost-dark tier-btn"><span>Book Showroom</span><svg class="arr" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <img class="cta-bg" src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?q=80&w=2400&auto=format&fit=crop" alt="" loading="lazy" decoding="async">
+  <div class="cta-inner">
+    <p class="kicker" data-reveal>Booking March–April</p>
+    <h2 data-reveal style="--d:.08s">Ready for the mirror finish?</h2>
+    <p data-reveal style="--d:.14s">Slots are limited to two full details per week. Tell us about your car and we'll reply within one business day.</p>
+    <form class="cta-form" data-reveal style="--d:.2s" id="bookForm">
+      <input type="text" placeholder="Your name" required aria-label="Your name">
+      <input type="email" placeholder="Email address" required aria-label="Email address">
+      <input type="text" placeholder="Car — e.g. 2021 BMW M340i" required aria-label="Your car">
+      <button type="submit" class="btn btn-solid"><span id="submitLabel">Request Booking</span><svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="#top" class="logo"><span class="logo-mark">G</span>GLOSSWERK<span style="color:var(--accent)">.</span></a>
+      <p>A detailing studio obsessed with surfaces. Hand correction, ceramic protection and interiors you could eat off — since 2015.</p>
+    </div>
+    <div class="footer-col">
+      <p>Explore</p>
+      <a href="#studio">The Studio</a>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#pricing">Pricing</a>
+    </div>
+    <div class="footer-col">
+      <p>Studio</p>
+      <span>142 Meridian Ave</span>
+      <span>Garage Bay 4</span>
+      <span>Los Angeles, CA</span>
+      <span>Mon – Sat · 8:00 – 18:00</span>
+    </div>
+    <div class="footer-col">
+      <p>Contact</p>
+      <a href="tel:+15550102288">+1 (555) 010-2288</a>
+      <a href="mailto:hello@glosswerk.co">hello@glosswerk.co</a>
+      <div class="socials">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="YouTube">YT</a>
+        <a href="#" aria-label="TikTok">TK</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-wordmark" aria-hidden="true">GLOSSWERK</div>
+  <div class="container footer-bar">
+    <span>© <span id="year"></span> Glosswerk Detailing Co. All rights reserved.</span>
+    <span>Built with obsession, like everything else.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+const $=(s,c=document)=>c.querySelector(s);
+const $$=(s,c=document)=>[...c.querySelectorAll(s)];
+const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+$("#year").textContent=new Date().getFullYear();
+
+const nav=$("#nav");
+let lastY=0,ticking=false;
+function onScroll(){
+  const y=window.scrollY;
+  const max=document.documentElement.scrollHeight-innerHeight;
+  $("#progress").style.transform=`scaleX(${max>0?y/max:0})`;
+  nav.classList.toggle("scrolled",y>40);
+  if(!document.body.classList.contains("menu-open")){
+    if(y>140&&y-lastY>4)nav.classList.add("hidden");
+    else if(lastY-y>4||y<140)nav.classList.remove("hidden");
+  }
+  lastY=y;
+  if(!reduceMotion&&y<innerHeight*1.2){
+    const bg=$("#heroBg");
+    if(bg)bg.style.transform=`translate3d(0,${y*.22}px,0)`;
+  }
+  ticking=false;
+}
+addEventListener("scroll",()=>{if(!ticking){requestAnimationFrame(onScroll);ticking=true}},{passive:true});
+onScroll();
+
+const burger=$("#burger"),menu=$("#mobileMenu");
+function toggleMenu(force){
+  const open=force!==undefined?force:!menu.classList.contains("open");
+  menu.classList.toggle("open",open);
+  burger.classList.toggle("open",open);
+  document.body.classList.toggle("menu-open",open);
+  document.documentElement.style.overflow=open?"hidden":"";
+  $$("a",menu).forEach((a,i)=>a.style.transitionDelay=open?`${.15+i*.06}s`:"0s");
+}
+burger.addEventListener("click",()=>toggleMenu());
+$$("a",menu).forEach(a=>a.addEventListener("click",()=>toggleMenu(false)));
+
+const revealIO=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add("in");revealIO.unobserve(e.target)}
+  });
+},{threshold:.15,rootMargin:"0px 0px -40px 0px"});
+$$("[data-reveal],.step").forEach(el=>revealIO.observe(el));
+
+function animateCount(el){
+  const target=+el.dataset.count,dur=1800,start=performance.now();
+  const fmt=n=>n.toLocaleString("en-US");
+  function frame(now){
+    const t=Math.min((now-start)/dur,1);
+    const eased=1-Math.pow(1-t,4);
+    el.textContent=fmt(Math.round(target*eased));
+    if(t<1)requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+const countIO=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){animateCount(e.target);countIO.unobserve(e.target)}
+  });
+},{threshold:.6});
+$$(".count").forEach(el=>countIO.observe(el));
+
+const track=$("#marqueeTrack");
+track.appendChild(track.firstElementChild.cloneNode(true));
+
+if(matchMedia("(hover:hover) and (pointer:fine)").matches&&!reduceMotion){
+  const svcSection=$("#svcList");
+  const floatImg=document.createElement("img");
+  floatImg.className="float-img";
+  floatImg.alt="";
+  document.body.appendChild(floatImg);
+  let tx=0,ty=0,cx=0,cy=0,active=false,raf=null;
+  $$(".svc",svcSection).forEach(row=>{
+    new Image().src=row.dataset.img;
+    row.addEventListener("mouseenter",()=>{
+      floatImg.src=row.dataset.img;
+      floatImg.classList.add("on");
+      active=true;
+      if(!raf)loop();
+    });
+  });
+  svcSection.addEventListener("mousemove",e=>{tx=e.clientX;ty=e.clientY});
+  svcSection.addEventListener("mouseleave",()=>{
+    floatImg.classList.remove("on");
+    active=false;
+  });
+  function loop(){
+    cx+=(tx-cx)*.12;
+    cy+=(ty-cy)*.12;
+    const rot=Math.max(-9,Math.min(9,(tx-cx)*.12));
+    floatImg.style.transform=`translate(${cx+140}px,${cy-40}px) translate(50%,-50%) scale(${active?1:.85}) rotate(${rot}deg)`;
+    raf=requestAnimationFrame(loop);
+    if(!active&&Math.abs(tx-cx)<.5){
+      cancelAnimationFrame(raf);raf=null;
+    }
+  }
+}
+
+const baBefore=$("#baBefore"),baHandle=$("#baHandle"),baRange=$("#baRange");
+function setBA(p){
+  p=Math.max(0,Math.min(100,p));
+  baBefore.style.clipPath=`inset(0 ${100-p}% 0 0)`;
+  baHandle.style.left=p+"%";
+  baRange.value=p;
+}
+baRange.addEventListener("input",()=>setBA(+baRange.value));
+setBA(50);
+const baIO=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    baIO.disconnect();
+    if(reduceMotion)return;
+    const seq=[[50,66],[66,34],[34,50]];
+    let i=0;
+    function next(){
+      if(i>=seq.length)return;
+      const [from,to]=seq[i++];
+      const start=performance.now(),dur=650;
+      function fr(now){
+        const t=Math.min((now-start)/dur,1);
+        setBA(from+(to-from)*(1-Math.pow(1-t,3)));
+        if(t<1)requestAnimationFrame(fr);else setTimeout(next,180);
+      }
+      requestAnimationFrame(fr);
+    }
+    setTimeout(next,350);
+  });
+},{threshold:.5});
+baIO.observe($("#baWrap"));
+
+const voices=[
+  {q:"They found swirl marks I didn't even know existed. The paint now looks deeper than the day I picked the car up from the dealership.",n:"Marcus T.",c:"Porsche 911 Carrera"},
+  {q:"Three kids, one golden retriever, zero evidence. The interior came back looking better than factory-fresh.",n:"Priya S.",c:"Audi Q7"},
+  {q:"The ceramic coating paid for itself in the first wash. Water just rolls off and the gloss is honestly unreal in sunlight.",n:"Daniel R.",c:"Tesla Model 3"}
+];
+let vi=0,vTimer=null;
+const vDots=$("#voiceDots");
+voices.forEach((_,i)=>{
+  const d=document.createElement("button");
+  d.setAttribute("aria-label","Testimonial "+(i+1));
+  d.addEventListener("click",()=>{showVoice(i);restartVoices()});
+  vDots.appendChild(d);
+});
+function showVoice(i){
+  vi=i;
+  const box=$("#voiceBox"),items=[ $("#voiceQuote"),$("#voiceName"),$("#voiceCar")];
+  items.forEach(el=>el.style.opacity=0);
+  setTimeout(()=>{
+    const v=voices[i];
+    $("#voiceQuote").textContent=v.q;
+    $("#voiceName").textContent=v.n;
+    $("#voiceCar").textContent=v.c;
+    $("#voiceAvatar").textContent=v.n.split(" ").map(w=>w[0]).join("");
+    items.forEach(el=>el.style.opacity=1);
+  },260);
+  $$("button",vDots).forEach((d,k)=>d.classList.toggle("active",k===i));
+}
+function restartVoices(){
+  clearInterval(vTimer);
+  vTimer=setInterval(()=>showVoice((vi+1)%voices.length),6500);
+}
+$$("#voiceQuote,#voiceName,#voiceCar").forEach(el=>{el.style.transition="opacity .26s"});
+showVoice(0);
+restartVoices();
+
+$("#bookForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const label=$("#submitLabel");
+  label.textContent="Request Received ✓";
+  $("#submitLabel").parentElement.style.pointerEvents="none";
+  setTimeout(()=>{label.textContent="Request Booking";$("#submitLabel").parentElement.style.pointerEvents=""},3200);
+  e.target.reset();
+});
+})();
+</script>
+<style>
+.voice-author{display:flex;align-items:center;gap:1.1rem;margin-top:2.2rem}
+.avatar{width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--accent);display:grid;place-items:center;font-family:var(--font-display);font-weight:600;font-size:.9rem;letter-spacing:.05em}
+#voiceBox blockquote,#voiceName,#voiceCar{transition:opacity .26s}
+.voice-author b{display:block;font-family:var(--font-display);font-weight:600;font-size:1.02rem}
+.voice-author span{font-size:.82rem;color:var(--muted-l);letter-spacing:.04em}
+.dots{display:flex;gap:.6rem;margin-top:2.4rem}
+.dots button{width:34px;height:3px;background:rgba(18,18,20,.18);transition:background .3s,width .3s;padding:6px 0;background-clip:content-box}
+.dots button.active{background-color:var(--accent);width:54px}
+
+.pricing{background:var(--paper);color:var(--ink);padding:0 0 9rem}
+.tiers{margin-top:4rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;align-items:stretch}
+.tier{
+  position:relative;
+  border:1px solid var(--line-l);
+  padding:2.8rem 2.4rem;
+  display:flex;flex-direction:column;
+  background:#fbfaf7;
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease);
+}
+.tier:hover{transform:translateY(-8px);box-shadow:0 30px 60px rgba(18,18,20,.12)}
+.tier.featured{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tier.featured .tier-price,.tier.featured .tier-price span{color:var(--accent)}
+.tier.featured ul li{border-color:var(--line-d);color:#c9c8cd}
+.tier.featured .tier-time{color:var(--muted-d)}
+.tier-flag{
+  position:absolute;top:-13px;left:2.4rem;
+  background:var(--accent);color:#111;
+  font-family:var(--font-display);font-size:.66rem;font-weight:700;
+  letter-spacing:.22em;text-transform:uppercase;
+  padding:.45rem .9rem;
+}
+.tier-name{font-family:var(--font-display);font-size:.78rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--muted-l)}
+.tier.featured .tier-name{color:#9a9aa2}
+.tier-price{font-family:var(--font-display);font-weight:700;font-size:3.4rem;letter-spacing:-.02em;line-height:1;margin-top:1.4rem}
+.tier-price span{font-size:1.6rem;color:var(--muted-l)}
+.tier-for{margin-top:.7rem;font-size:.92rem;color:var(--muted-l)}
+.tier.featured .tier-for{color:#c9c8cd}
+.tier ul{list-style:none;margin:2rem 0;flex:1}
+.tier li{padding:.85rem 0;border-bottom:1px solid var(--line-l);font-size:.94rem;color:#3c3c42}
+.tier-time{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-l);margin-bottom:1.8rem}
+.tier-btn{justify-content:center}
+
+.cta{position:relative;padding:11rem 0;text-align:center;overflow:hidden}
+.cta-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.cta::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,11,12,.86),rgba(11,11,12,.62))}
+.cta-inner{width:min(720px,92vw);margin-inline:auto}
+.cta h2{font-family:var(--font-display);font-weight:700;font-size:clamp(2.6rem,6.5vw,5rem);letter-spacing:-.025em;line-height:1.02;text-transform:uppercase}
+.cta p{margin-top:1.6rem;color:#c9c8cd}
+.cta-form{margin-top:3rem;display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center}
+.cta-form input{
+  flex:1 1 190px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.22);
+  color:#fff;
+  padding:1.05rem 1.2rem;
+  font-family:inherit;font-size:.95rem;
+  outline:none;
+  transition:border-color .3s,background .3s;
+}
+.cta-form input::placeholder{color:#9a9aa2}
+.cta-form input:focus{border-color:var(--accent);background:rgba(255,255,255,.09)}
+
+footer{background:var(--bg-dark);color:#fff;padding-top:6rem;overflow:hidden}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:3rem;padding-bottom:4rem}
+.footer-brand p{margin-top:1.4rem;font-size:.92rem;color:var(--muted-d);max-width:34ch}
+.footer-col p{font-family:var(--font-display);font-size:.74rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-bottom:1.4rem}
+.footer-col a,.footer-col span{display:block;padding:.34rem 0;font-size:.94rem;color:var(--muted-d);transition:color .3s,transform .3s}
+.footer-col a:hover{color:#fff;transform:translateX(6px)}
+.socials{display:flex;gap:.7rem;margin-top:1rem}
+.socials a{width:42px;height:42px;border:1px solid var(--line-d);display:grid !important;place-items:center;font-size:.72rem;letter-spacing:.08em;padding:0 !important}
+.socials a:hover{background:var(--accent);border-color:var(--accent);color:#111;transform:none !important}
+.footer-wordmark{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:clamp(3.6rem,13.5vw,11.5rem);
+  line-height:.85;
+  text-align:center;
+  letter-spacing:-.02em;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(255,255,255,.13);
+  user-select:none;
+  white-space:nowrap;
+}
+.footer-bar{
+  display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;
+  padding:1.6rem 0 1.8rem;
+  margin-top:2.5rem;
+  border-top:1px solid var(--line-d);
+  font-size:.8rem;color:var(--muted-d);
+}
+
+@media(max-width:1024px){
+  .steps{grid-template-columns:repeat(2,1fr);gap:3rem 2rem}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:900px){
+  .studio-grid{grid-template-columns:1fr;gap:6rem}
+  .studio-media{max-width:520px}
+  .tiers{grid-template-columns:1fr;max-width:480px}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:3rem 2rem}
+}
+@media(max-width:860px){
+  .nav-links,.nav-cta{display:none}
+  .burger{display:flex}
+}
+@media(max-width:720px){
+  .svc{grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;row-gap:.6rem;padding:1.8rem 0}
+  .svc-num{grid-column:1;grid-row:1}
+  .svc-name{grid-column:2;grid-row:1}
+  .svc-arrow{grid-column:3;grid-row:1;width:44px;height:44px}
+  .svc-desc{grid-column:2 / 4;grid-row:2}
+  .scroll-hint{display:none}
+  .ba-wrap{aspect-ratio:4/3}
+  .steps{grid-template-columns:1fr}
+  .hero-stats{gap:2rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</body>
+</html>
